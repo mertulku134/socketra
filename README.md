@@ -2,9 +2,25 @@
 
 Run a Socket.IO server on your own infrastructure. Publish events from a trusted backend through Redis, authorize private channel subscriptions with your own API, and inspect connections in the built-in console.
 
-[**Türkçe kurulum**](README.tr.md) · [Operations](OPERATIONS.md) · [ISC license](LICENSE)
+[**Install**](#install) · [Türkçe kurulum](README.tr.md#kurulum) · [Operations](OPERATIONS.md) · [ISC license](LICENSE)
 
 The console and integration guides are in Turkish. The web UI serves its scripts, styles, icons, and Socket.IO client locally. No external Socketra account is required.
+
+## Screenshots
+
+These screenshots show a local installation with sample data.
+
+### Dashboard
+
+Compare active connections, message counts and the most recent message across projects.
+
+![Socketra dashboard showing four projects, their status, open connections and message totals](docs/screenshots/dashboard.jpg)
+
+### Project details
+
+Follow a single project's traffic over 24 hours and see channel subscriptions and Redis events as they arrive.
+
+![Order tracking project with a 24-hour connection chart and a live event log](docs/screenshots/project-detail.jpg)
 
 ## Install
 

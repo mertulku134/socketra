@@ -2,7 +2,23 @@
 
 Socketra, kendi sunucunda çalıştırabileceğin bir Socket.IO sunucusudur. Uygulaman Redis üzerinden yayın yapabilir, özel kanallara erişimi kendi API’nle yönetebilir ve bağlı istemcileri panelden izleyebilirsin.
 
-[English](README.md) · [Sunucu yönetimi](OPERATIONS.md) · [ISC lisansı](LICENSE)
+[**Kurulum**](#kurulum) · [English](README.md) · [Sunucu yönetimi](OPERATIONS.md) · [ISC lisansı](LICENSE)
+
+## Ekran görüntüleri
+
+Bu görüntüler yerel bir kurulumda örnek verilerle alındı.
+
+### Genel bakış
+
+Projelerinin durumunu, açık bağlantı sayılarını, mesaj toplamlarını ve son mesaj zamanlarını tek ekranda karşılaştır.
+
+![Socketra panelinde dört projenin durumu, açık bağlantıları ve mesaj sayıları](docs/screenshots/dashboard.jpg)
+
+### Proje detayı
+
+Bir projenin son 24 saatteki bağlantı trafiğini incele. Kanal aboneliklerini ve Redis olaylarını canlı izle.
+
+![Sipariş Takibi projesinin 24 saatlik bağlantı grafiği ve canlı olay günlüğü](docs/screenshots/project-detail.jpg)
 
 ## Kurulum
 
