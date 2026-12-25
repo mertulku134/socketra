@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!server.js
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/account.js
+!scripts/smoke.js
+!database/
+!database/schema.sql

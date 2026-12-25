@@ -1,0 +1,18 @@
+name: Socketra
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  installation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: sh scripts/quick-setup.sh
+      - run: docker compose exec -T -e SOCKETRA_TEST=1 app npm run smoke
+      - if: always()
+        run: docker compose down --volumes

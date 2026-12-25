@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Proje · Socketra</title>
+    <link rel="icon" href="/assets/mark.svg">
+    <link rel="stylesheet" href="/assets/theme.css">
+    <link rel="stylesheet" href="/assets/console.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/assets/app.js" defer></script>
+    <script type="module" src="/assets/project.js"></script>
+</head>
+<body>
+<header id="top"></header>
+<main class="container workspace">
+    <a href="/dashboard" class="muted">← Projeler</a>
+    <div class="row title"><div><h1 id="name">Proje</h1><span class="address" id="address"></span></div><div id="state"></div></div>
+    <p id="error" role="alert"></p>
+    <nav class="switch" aria-label="Proje bölümleri">
+        <a href="#overview">İzleme</a><a href="#clients">Bağlantılar</a><a href="#setup">Kurulum</a><a href="#settings">Ayarlar</a>
+    </nav>
+    <section id="overview" hidden>
+        <div class="metrics">
+            <div>Açık bağlantı<strong id="current">—</strong></div>
+            <div>Toplam mesaj<strong id="total">—</strong></div>
+            <div>Son mesaj<strong id="last">—</strong></div>
+        </div>
+        <div class="frame inset">
+            <div class="row"><h2>Eş zamanlı bağlantılar</h2>
+                <select id="period" aria-label="Zaman aralığı"><option value="1h">Son saat</option><option value="24h">Son 24 saat</option><option value="7d">Son 7 gün</option></select>
+            </div>
+            <div id="chart"></div>
+            <div class="row muted"><span id="range"></span><span id="summary"></span></div>
+        </div>
+        <div class="row"><h2>Canlı olaylar</h2><span id="signal" class="muted"></span><button id="clear" class="btn btn-ghost btn-sm">Temizle</button></div>
+        <div class="frame console" id="events" role="log">Yeni olaylar burada gösterilecek.</div>
+    </section>
+    <section id="clients" hidden>
+        <div class="row"><h2>Bağlı istemciler</h2><button class="btn btn-ghost btn-sm" id="reload">Yenile</button></div>
+        <div class="frame inset" id="connections"></div>
+    </section>
+    <section id="setup" hidden>
+        <div class="frame inset">
+            <h2>İlk bağlantıyı kur</h2>
+            <p>Uygulamana <code>socket.io-client</code> paketini kur. Aşağıdaki örnek, bu projede herkese açık bir test kanalına katılıp mesaj gönderir.</p>
+            <div class="code-window"><div class="code-head">JavaScript<button class="copy-btn" data-copy>Kopyala</button></div><pre id="snippet"></pre></div>
+            <p>Özel veriler için <code>private-</code> kanalı ve uygulamanın verdiği kullanıcı token’ını kullan. Yetkilendirme adresini <a href="#settings">Ayarlara</a> ekle.</p>
+            <a href="/docs#channels">Kanal izinlerini incele ↗</a>
+        </div>
+    </section>
+    <section id="settings" hidden>
+        <form class="frame inset" id="authSettings">
+            <h2>Özel kanal yetkilendirmesi</h2>
+            <label>Yetkilendirme adresi<input type="url" id="endpoint" placeholder="https://api.example.org/socketra/auth"></label>
+            <p>Sunucunun <code>AUTH_ORIGINS</code> listesinde yer alan bir adres kullan. Boş bırakırsan özel kanallara kullanıcı abonelikleri reddedilir.</p>
+            <button class="btn btn-primary">Kaydet</button> <span role="status" id="saved"></span>
+        </form>
+        <div class="frame inset">
+            <h2>Sunucu anahtarı</h2>
+            <p>Bu anahtar tüm kanallara erişim sağlar. Yalnızca güvenilir sunucu kodunda kullan.</p>
+            <code id="key" hidden></code>
+            <div class="row start"><button class="btn btn-ghost" id="reveal">Göster</button><button class="btn btn-ghost" id="rotate">Anahtarı yenile</button></div>
+        </div>
+        <button class="btn danger" id="remove">Projeyi sil</button>
+    </section>
+</main>
+</body>
+</html>

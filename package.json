@@ -1,0 +1,43 @@
+{
+  "name": "socketra",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/setup.js",
+    "account": "node scripts/account.js",
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "keywords": [
+    "socket.io",
+    "websocket",
+    "realtime",
+    "redis"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "Self-hosted Socket.IO server and monitoring console for Redis-backed applications.",
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "axios": "^1.7.9",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^7.4.1",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.9.1",
+    "mysql2": "^3.11.5",
+    "node-cron": "^3.0.3",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.4",
+    "validator": "13.15.35",
+    "winston": "^3.19.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
